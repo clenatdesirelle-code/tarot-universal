@@ -1,0 +1,7 @@
+{
+  "name": "daisy-b-lunar-hub",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0"
+  }
+}
