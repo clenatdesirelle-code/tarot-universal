@@ -67,3 +67,37 @@ dialog{color:var(--text);border:0;padding:0}dialog::backdrop{background:rgba(2,3
 @media(max-width:700px){.wrap{width:calc(100% - 36px)}.site-header{height:72px;padding-inline:18px}.brand{font-size:17px}.brand small{font-size:7px}.brand-mark{width:33px;height:33px}.hero{display:flex;flex-direction:column-reverse;align-items:stretch;padding:30px 0 65px;min-height:0}.hero-art{min-height:310px}.moon{width:230px}.orbit{width:280px}.orbit-two{width:310px}.orbit-label{top:0}.art-caption{bottom:0}.star-one{left:10%}.star-two{right:10%}.hero-copy{padding-top:35px}h1{font-size:clamp(52px,12vw,76px)}.hero-description{font-size:14px}.hero-signature{margin-top:42px}.hero-actions{gap:20px}.hub-section{padding-block:85px}.section-heading{display:block}.section-heading>p{margin-top:16px}.hub-layout{display:block}.manifesto{min-height:300px;margin-bottom:12px}.manifesto p{max-width:420px;font-size:27px}.portal-grid{grid-template-columns:repeat(2,1fr)}.portal-card{min-height:220px}.portal-card-title{font-size:21px}.portal-card-desc{padding-right:10px}.portal-arrow{right:16px;bottom:15px}.closing{padding-block:80px}.site-footer{align-items:flex-start;flex-direction:column}.method-grid,.resource-grid{grid-template-columns:1fr}.dialog-top{margin-bottom:35px}.dialog-shell{padding-bottom:40px}.gallery-item img{height:130px}.chat-widget{right:14px;bottom:14px}.chat-toggle-text{display:none}}
 @media(max-width:380px){.portal-grid{grid-template-columns:1fr}.portal-card{min-height:180px}.gallery{grid-template-columns:1fr}.gallery-item img{height:180px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Inline portal sections retain the lunar hub's original visual language. */
+.site-header{gap:20px}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.3vw,22px);flex:1}
+.main-nav a{color:#d8d1c9;font-size:10px;white-space:nowrap;transition:color .2s}
+.main-nav a:hover{color:var(--gold-bright)}
+.header-right{gap:12px}
+.nav-cta{padding:11px 14px;white-space:nowrap}
+.content-section{padding-block:90px;border-top:1px solid var(--line);scroll-margin-top:115px}
+.content-section:nth-child(even){background:radial-gradient(ellipse at 80% 10%,rgba(127,99,130,.09),transparent 55%)}
+.content-section .dialog-intro,.content-section .dialog-body{max-width:760px}
+.content-section .gallery{max-width:880px}
+.pricing-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;list-style:none;counter-reset:steps}
+.pricing-steps li{counter-increment:steps;border:1px solid var(--line);padding:22px;color:#dfd7ca}
+.pricing-steps li:before{content:"0" counter(steps) " / ✦";display:block;color:var(--gold);font-size:11px;margin-bottom:12px}
+.subheading,.ritual-card h3{font-size:28px;margin:32px 0 16px}
+.resource-with-disclaimer{border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.resource-with-disclaimer .resource-card{border:0;background:transparent;height:auto}
+.resource-with-disclaimer>p{margin:0;padding:0 22px 22px;color:#dfcba9;font-size:12px;line-height:1.7}
+.ritual-card{margin-top:42px;padding:30px;border:1px solid var(--line);background:rgba(212,175,112,.05);max-width:880px}
+.ritual-card h3{margin-top:0}.ritual-card>p,.ritual-card li{color:#c4bfc3}.ritual-card li{padding:4px 0}
+.chat-privacy{font-size:10px;line-height:1.4;color:#aaa5ab;margin:0;padding:0 14px 9px}
+.typing{color:#d9c39d;font-style:italic}
+.chat-options button:disabled,#chat-form button:disabled{opacity:.5;cursor:wait}
+@media(max-width:1100px){
+  .site-header{height:auto;min-height:72px;flex-wrap:wrap;padding-top:12px;padding-bottom:0}
+  .main-nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;padding:0 0 12px}
+  .content-section{scroll-margin-top:140px}
+}
+@media(max-width:700px){
+  .site-header{gap:10px}.header-right{margin-left:auto}.nav-cta{font-size:9px;padding:10px}
+  .content-section{padding-block:65px}.pricing-steps{grid-template-columns:1fr}
+}
+@media(max-width:380px){.brand small{display:none}.brand{font-size:14px}.languages{gap:1px;padding:3px}.languages button{padding:4px}.nav-cta{padding:8px;font-size:8px}}

@@ -138,52 +138,135 @@ const translations = {
   }
 };
 
+const additions = {
+  en: {
+    navLabel: 'Main navigation', navPhilosophy: 'Philosophy', navMethod: 'Methodology', navProof: 'Real Readings', navPricing: 'Pricing & Donations', navSoul: 'Soul Care', navCta: 'Book / Donate',
+    heroCta: 'Get Your Reading Now (Pay What You Can)', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
+    pricingTitle: 'Pricing & Sacred Donation', stepsTitle: 'How it works', steps: ['Choose your donation via Stripe.', 'Send your question and context.', 'Receive your unfiltered Tarot & Oracle reading.'],
+    stepsNote: 'Check the Stripe page for instructions on how to send your question. The checkout must be configured by Daisy; this website cannot collect or deliver reading requests itself.',
+    chatPrivacy: 'AI assistant powered by Anthropic. Messages are sent to Anthropic; please do not share sensitive information.', typing: 'The lunar assistant is thinking…', chatError: 'The assistant is unavailable right now. Please try again later. You can still use the donation and archive links below.',
+    ritualTitle: 'A practical cord-cutting ritual', ritualIntro: 'A symbolic exercise for letting go. Keep it simple:',
+    ritualSteps: ["Write the person's name multiple times on a piece of paper.", 'Place the paper in a sealed, clearly labelled container with vinegar.', 'Keep it in the refrigerator for a few days — 3 days maximum.', 'Remove and cut the paper to symbolically sever the tie, then dispose of it safely.'],
+    ritualNote: 'Keep the container away from food and children. This is a personal symbolic practice, not a way to control someone else.',
+    revengeDisclaimer: "Daisy B does not incite or encourage revenge. To each their own: visitors may explore return-to-sender or revenge-themed subliminals on their own.",
+    newResources: [
+      ['THETA', 'Psychic abilities & theta beats', 'A live audio session on psychic abilities and theta binaural beats.', 'https://www.youtube.com/live/thRVM2ZcuaY?si=W2ALlA9jTMs6hLIM'],
+      ['RELEASE', 'Cutting negative ties & cords', 'A cord-cutting audio for personal reflection and release.', 'https://youtu.be/UxSzBz_Jcl4?si=NuNRkvlkJuufDAhI'],
+      ['SUBLIMINAL', 'Psychic abilities subliminal', 'Explore psychic-themed subliminals and binaural brainstates.', 'https://youtu.be/NDN3cr01LiY?si=W8_ZsCma6XPa9d5M'],
+      ['PERSONAL CHOICE', 'Return to sender / revenge subliminal', 'A return-to-sender or revenge-themed audio for independent exploration.', 'https://youtu.be/WshCG5aZEig?si=n2bPXMrc0To5UeVD']
+    ]
+  },
+  fr: {
+    navLabel: 'Navigation principale', navPhilosophy: 'Philosophie', navMethod: 'Méthode', navProof: 'Lectures réelles', navPricing: 'Tarifs & dons', navSoul: "Soin de l'âme", navCta: 'Réserver / Donner',
+    heroCta: 'Demandez votre lecture (don libre)', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
+    pricingTitle: 'Tarifs & don sacré', stepsTitle: 'Comment ça marche', steps: ['Choisissez votre don via Stripe.', 'Envoyez votre question et son contexte.', 'Recevez votre lecture de Tarot & Oracle sans filtre.'],
+    stepsNote: "Consultez la page Stripe pour savoir comment envoyer votre question. Daisy doit configurer le paiement ; ce site ne peut ni recueillir ni transmettre les demandes de lecture lui-même.",
+    chatPrivacy: 'Assistant IA propulsé par Anthropic. Les messages sont envoyés à Anthropic. Ne partagez pas de données sensibles.', typing: "L’assistant lunaire réfléchit…", chatError: "L’assistant est indisponible pour le moment. Réessayez plus tard. Les liens de don et d’archives restent disponibles ci-dessous.",
+    ritualTitle: 'Un rituel pratique pour couper les liens', ritualIntro: 'Un exercice symbolique pour lâcher prise. Faites simple :',
+    ritualSteps: ["Écrivez plusieurs fois le nom de la personne sur un papier.", 'Placez le papier avec du vinaigre dans un récipient fermé et clairement étiqueté.', 'Gardez-le au réfrigérateur quelques jours — 3 jours maximum.', 'Retirez et découpez le papier pour couper symboliquement le lien, puis jetez-le sans risque.'],
+    ritualNote: "Gardez le récipient loin des aliments et des enfants. C’est une pratique personnelle symbolique, pas un moyen de contrôler autrui.",
+    revengeDisclaimer: "Daisy B n’incite ni n’encourage la vengeance. Chacun son truc : les visiteurs peuvent explorer par eux-mêmes les audios subliminaux sur le retour à l’envoyeur ou la vengeance.",
+    newResources: [
+      ['THÊTA', 'Capacités psychiques & ondes thêta', 'Une séance audio en direct sur les capacités psychiques et les battements binauraux thêta.', 'https://www.youtube.com/live/thRVM2ZcuaY?si=W2ALlA9jTMs6hLIM'],
+      ['LIBÉRATION', 'Couper les liens négatifs', 'Un audio de coupure des liens pour réfléchir et lâcher prise.', 'https://youtu.be/UxSzBz_Jcl4?si=NuNRkvlkJuufDAhI'],
+      ['SUBLIMINAL', 'Subliminal de capacités psychiques', 'Explorez les subliminaux psychiques et les états binauraux.', 'https://youtu.be/NDN3cr01LiY?si=W8_ZsCma6XPa9d5M'],
+      ['CHOIX PERSONNEL', 'Retour à l’envoyeur / subliminal de vengeance', 'Un audio sur le retour à l’envoyeur ou la vengeance à explorer librement.', 'https://youtu.be/WshCG5aZEig?si=n2bPXMrc0To5UeVD']
+    ]
+  },
+  es: {
+    navLabel: 'Navegación principal', navPhilosophy: 'Filosofía', navMethod: 'Metodología', navProof: 'Lecturas reales', navPricing: 'Precios y donaciones', navSoul: 'Cuidado del alma', navCta: 'Reservar / Donar',
+    heroCta: 'Solicita tu lectura ahora (aporta lo que puedas)', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
+    pricingTitle: 'Precios y donación sagrada', stepsTitle: 'Cómo funciona', steps: ['Elige tu donación mediante Stripe.', 'Envía tu pregunta y su contexto.', 'Recibe tu lectura de Tarot y Oráculo sin filtros.'],
+    stepsNote: 'Consulta la página de Stripe para saber cómo enviar tu pregunta. Daisy debe configurar el pago; este sitio no puede recoger ni entregar solicitudes de lectura por sí mismo.',
+    chatPrivacy: 'Asistente de IA de Anthropic. Los mensajes se envían a Anthropic. No compartas información sensible.', typing: 'El asistente lunar está pensando…', chatError: 'El asistente no está disponible ahora. Inténtalo más tarde. Los enlaces de donación y archivo siguen disponibles abajo.',
+    ritualTitle: 'Un ritual práctico para cortar lazos', ritualIntro: 'Un ejercicio simbólico para soltar. Sin complicaciones:',
+    ritualSteps: ['Escribe varias veces el nombre de la persona en un papel.', 'Coloca el papel con vinagre en un recipiente cerrado y claramente etiquetado.', 'Guárdalo en el refrigerador unos días: 3 días como máximo.', 'Saca y corta el papel para cortar el lazo simbólicamente; después deséchalo de forma segura.'],
+    ritualNote: 'Mantén el recipiente lejos de los alimentos y de los niños. Es una práctica simbólica personal, no una forma de controlar a otra persona.',
+    revengeDisclaimer: 'Daisy B no incita ni fomenta la venganza. Cada quien a lo suyo: cada visitante puede explorar por su cuenta audios subliminales sobre devolver al remitente o venganza.',
+    newResources: [
+      ['THETA', 'Capacidades psíquicas y ondas theta', 'Una sesión de audio en directo sobre capacidades psíquicas y pulsos binaurales theta.', 'https://www.youtube.com/live/thRVM2ZcuaY?si=W2ALlA9jTMs6hLIM'],
+      ['LIBERACIÓN', 'Cortar vínculos negativos', 'Un audio para reflexionar y soltar vínculos.', 'https://youtu.be/UxSzBz_Jcl4?si=NuNRkvlkJuufDAhI'],
+      ['SUBLIMINAL', 'Subliminal de capacidades psíquicas', 'Explora subliminales psíquicos y estados binaurales.', 'https://youtu.be/NDN3cr01LiY?si=W8_ZsCma6XPa9d5M'],
+      ['ELECCIÓN PERSONAL', 'Devolver al remitente / subliminal de venganza', 'Un audio sobre devolver al remitente o venganza para explorar por cuenta propia.', 'https://youtu.be/WshCG5aZEig?si=n2bPXMrc0To5UeVD']
+    ]
+  }
+};
+Object.keys(translations).forEach(lang => Object.assign(translations[lang], additions[lang]));
+
 let language = 'en';
-let activePortal = null;
 let lightboxIndex = 0;
+const sectionIds = ['philosophy', 'methodology', 'present', 'proof', 'pricing', 'soul-care'];
 const chatHistory = [{ type: 'bot', key: 'welcome' }];
+const messages = [];
+let chatBusy = false;
 const $ = selector => document.querySelector(selector);
-const portalDialog = $('#portal-dialog');
 const lightbox = $('#lightbox');
 const external = (url, label, className = 'button button-outline') => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 
 function renderPortals() {
   const t = translations[language];
   $('#portal-grid').innerHTML = t.cards.map((card, i) => `
-    <button class="portal-card" type="button" data-portal="${i}" aria-label="${t.portalLabel}: ${card.title}">
+    <a class="portal-card" href="#${sectionIds[i]}" data-portal="${i}" aria-label="${t.portalLabel}: ${card.title}">
       <span class="portal-card-top"><span class="portal-number">0${i + 1} / 06</span><span class="portal-icon" aria-hidden="true">${card.icon}</span></span>
       <span class="portal-card-content"><span class="portal-category">${card.category}</span><span class="portal-card-title">${card.title}</span><span class="portal-card-desc">${card.desc}</span></span><span class="portal-arrow" aria-hidden="true">↗</span>
-    </button>`).join('');
+    </a>`).join('');
 }
 
-function renderPortal() {
+function renderSections() {
   const t = translations[language];
-  const card = t.cards[activePortal];
-  let content = `<div class="dialog-intro"><p class="eyebrow"><span class="spark">✦</span> 0${activePortal + 1} / 06 &nbsp; ${card.category}</p><h2 id="portal-title">${card.title}</h2><p class="dialog-lead">${card.lead}</p></div><div class="dialog-body">${card.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`;
+  $('#reading-sections').innerHTML = t.cards.map((card, index) => {
+  let content = `<div class="dialog-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${index === 4 ? t.pricingTitle : card.title}</h2><p class="dialog-lead">${card.lead}</p></div><div class="dialog-body">${card.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`;
   if (card.quote) content += `<blockquote class="dialog-quote">“${card.quote}”</blockquote>`;
   if (card.methods) content += `<div class="method-grid">${card.methods.map(method => `<article class="method-card"><span>${method[0]} / ✦</span><h3>${method[1]}</h3><p>${method[2]}</p></article>`).join('')}</div>`;
-  if (activePortal === 3) {
+  if (index === 3) {
     content += `<div class="gallery">${readingImages.map((src, i) => `<button class="gallery-item" type="button" data-image="${i}"><img src="${src}" alt="" loading="lazy"><span>${t.readingImage} 0${i + 1}</span></button>`).join('')}</div>`;
-    content += external(DRIVE_URL, t.archiveLong);
-    content += `<div class="dialog-cta"><h3>${t.proofCta}</h3>${external(STRIPE_URL, t.request, 'button button-gold')}</div>`;
+    content += external(DRIVE_URL, t.archiveCta, 'button button-gold');
+    content += `<div class="dialog-cta"><h3>${t.proofCta}</h3>${external(STRIPE_URL, t.nextCta, 'button button-gold')}</div>`;
   }
-  if (activePortal === 4) content += `<div class="dialog-actions">${external(STRIPE_URL, t.request, 'button button-gold')}</div><p class="small-note">${t.donationNote}</p>`;
-  if (activePortal === 5) content += `<div class="resource-grid">${t.resources.map(resource => `<a class="resource-card" href="${resource[3]}" target="_blank" rel="noopener noreferrer"><span class="resource-label">${resource[0]}</span><h3>${resource[1]}</h3><p>${resource[2]}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>`).join('')}</div><p class="small-note">${t.guideNote}</p>`;
-  $('#portal-content').innerHTML = content;
+  if (index === 4) content += `<h3 class="subheading">${t.stepsTitle}</h3><ol class="pricing-steps">${t.steps.map(step => `<li>${step}</li>`).join('')}</ol><p class="small-note">${t.stepsNote}</p><div class="dialog-actions">${external(STRIPE_URL, t.request, 'button button-gold')}</div><p class="small-note">${t.donationNote}</p>`;
+  if (index === 5) {
+    const resourceCard = resource => `<a class="resource-card" href="${resource[3]}" target="_blank" rel="noopener noreferrer"><span class="resource-label">${resource[0]}</span><h3>${resource[1]}</h3><p>${resource[2]}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
+    content += `<div class="resource-grid">${t.resources.map(resourceCard).join('')}${t.newResources.slice(0, 3).map(resourceCard).join('')}<div class="resource-with-disclaimer">${resourceCard(t.newResources[3])}<p>${t.revengeDisclaimer}</p></div></div><p class="small-note">${t.guideNote}</p>`;
+    content += `<div class="ritual-card"><p class="eyebrow">✦ &nbsp; ${card.category}</p><h3>${t.ritualTitle}</h3><p>${t.ritualIntro}</p><ol>${t.ritualSteps.map(step => `<li>${step}</li>`).join('')}</ol><p class="small-note">${t.ritualNote}</p></div>`;
+  }
+  return `<section id="${sectionIds[index]}" class="content-section wrap" aria-labelledby="${sectionIds[index]}-title">${content}</section>`;
+  }).join('');
 }
 
 function renderChat() {
   const t = translations[language].chat;
-  const messages = $('#chat-messages');
-  messages.replaceChildren();
+  const container = $('#chat-messages');
+  container.replaceChildren();
   chatHistory.forEach(item => {
     const message = document.createElement('div');
     message.className = `message ${item.type === 'user' ? 'user' : 'bot'}`;
-    message.textContent = item.type === 'user' ? item.text : item.key === 'reflection' ? t.drawIntro + t.reflections[item.index] : t[item.key];
-    messages.append(message);
+    const text = item.type === 'user' ? (item.key ? t[item.key] : item.text) : item.key === 'reflection' ? t.drawIntro + t.reflections[item.index] : item.key === 'error' ? translations[language].chatError : item.text || t[item.key];
+    appendSafeLinks(message, text);
+    container.append(message);
   });
-  messages.scrollTop = messages.scrollHeight;
-  $('#chat-options').innerHTML = ['how', 'future', 'energy', 'donate', 'draw'].map(key => `<button type="button" data-chat="${key}">${t[key]}</button>`).join('') + external(STRIPE_URL, t.stripe, '') + external(DRIVE_URL, t.proofs, '');
+  if (chatBusy) {
+    const indicator = document.createElement('div');
+    indicator.className = 'message typing';
+    indicator.textContent = translations[language].typing;
+    container.append(indicator);
+  }
+  container.scrollTop = container.scrollHeight;
+  $('#chat-options').innerHTML = ['how', 'future', 'energy', 'donate', 'draw'].map(key => `<button type="button" data-chat="${key}" ${chatBusy ? 'disabled' : ''}>${t[key]}</button>`).join('') + external(STRIPE_URL, t.stripe, '') + external(DRIVE_URL, t.proofs, '');
+  $('#chat-form button').disabled = chatBusy;
+}
+
+function appendSafeLinks(element, text) {
+  const pattern = /(https:\/\/buy\.stripe\.com\/00w14gfSQ8Je75fbuDg7e09|https:\/\/drive\.google\.com\/drive\/folders\/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz)/g;
+  text.split(pattern).forEach(part => {
+    if (part === STRIPE_URL || part === DRIVE_URL) {
+      const link = document.createElement('a');
+      link.href = part;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = part;
+      element.append(link);
+    } else element.append(document.createTextNode(part));
+  });
 }
 
 function setLanguage(lang) {
@@ -195,7 +278,7 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t[el.dataset.i18nPlaceholder]; });
   document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === lang)));
   renderPortals();
-  if (activePortal !== null) renderPortal();
+  renderSections();
   if (lightbox.open) updateLightbox();
   renderChat();
 }
@@ -210,31 +293,49 @@ function updateLightbox() {
   $('#zoom-button').setAttribute('aria-label', $('#lightbox-img').classList.contains('zoomed') ? t.zoomOut : t.zoom);
 }
 
-function askChat(key, userText) {
-  if (userText) chatHistory.push({ type: 'user', text: userText });
-  else chatHistory.push({ type: 'bot', key });
-  if (key === 'draw') chatHistory.push({ type: 'bot', key: 'reflection', index: Math.floor(Math.random() * translations.en.chat.reflections.length) });
-  else chatHistory.push({ type: 'bot', key: ['how', 'future', 'energy', 'donate'].includes(key) ? `${key}Answer` : 'fallback' });
+async function askChat(key, userText) {
+  if (chatBusy) return;
+  const text = userText || translations[language].chat[key];
+  chatHistory.push(userText ? { type: 'user', text } : { type: 'user', key });
+  if (key === 'draw') {
+    chatHistory.push({ type: 'bot', key: 'reflection', index: Math.floor(Math.random() * translations.en.chat.reflections.length) });
+    renderChat();
+    return;
+  }
+  chatBusy = true;
   renderChat();
+  const requestMessages = [...messages, { role: 'user', content: text }].slice(-19);
+  try {
+    const response = await fetch('/.netlify/functions/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ language, messages: requestMessages }),
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!response.ok) throw new Error(`Chat request failed (${response.status})`);
+    const result = await response.json();
+    if (typeof result.reply !== 'string' || !result.reply.trim() || result.reply.length > 4000) throw new Error('Invalid chat response');
+    messages.push({ role: 'user', content: text }, { role: 'assistant', content: result.reply });
+    if (messages.length > 18) messages.splice(0, messages.length - 18);
+    chatHistory.push({ type: 'bot', text: result.reply });
+  } catch (error) {
+    console.error('Lunar assistant request failed:', error);
+    chatHistory.push({ type: 'bot', key: 'error' });
+  } finally {
+    chatBusy = false;
+    renderChat();
+  }
 }
 
 document.addEventListener('click', event => {
   const lang = event.target.closest('[data-lang]');
-  const portal = event.target.closest('[data-portal]');
   const image = event.target.closest('[data-image]');
   const chat = event.target.closest('[data-chat]');
   if (lang) setLanguage(lang.dataset.lang);
-  if (portal) { activePortal = Number(portal.dataset.portal); renderPortal(); portalDialog.showModal(); }
   if (image) { lightboxIndex = Number(image.dataset.image); $('#lightbox-img').classList.remove('zoomed'); updateLightbox(); lightbox.showModal(); }
   if (chat) askChat(chat.dataset.chat);
 });
-$('.close-dialog').addEventListener('click', () => portalDialog.close());
 $('.close-lightbox').addEventListener('click', () => lightbox.close());
-portalDialog.addEventListener('close', () => {
-  const index = activePortal;
-  activePortal = null;
-  document.querySelector(`[data-portal="${index}"]`)?.focus();
-});
 $('#zoom-button').addEventListener('click', () => { $('#lightbox-img').classList.toggle('zoomed'); updateLightbox(); });
 $('#lightbox-img').addEventListener('click', () => { if ($('#lightbox-img').classList.contains('zoomed')) { $('#lightbox-img').classList.remove('zoomed'); updateLightbox(); } });
 $('#chat-toggle').addEventListener('click', () => {
@@ -249,15 +350,9 @@ $('#chat-form').addEventListener('submit', event => {
   const input = $('#chat-input');
   const text = input.value.trim();
   if (!text) return;
-  const normalized = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  let key = 'fallback';
-  if (/draw|card pull|tirer|tire|sacar|carta de realidad|carte de verite/.test(normalized)) key = 'draw';
-  else if (/future|predict|avenir|futur|predic/.test(normalized)) key = 'future';
-  else if (/donat|donate|donar|donner|don |prix|price|precio|stripe|pago|pay|payer/.test(normalized)) key = 'donate';
-  else if (/energy|energie|energia|oracle|tarot|card|carte|carta/.test(normalized)) key = 'energy';
-  else if (/how|work|comment|marche|fonctionne|como|funciona|lectura|reading|lecture/.test(normalized)) key = 'how';
+  if (chatBusy) return;
   input.value = '';
-  askChat(key, text);
+  askChat(null, text);
 });
 
 setLanguage('en');
