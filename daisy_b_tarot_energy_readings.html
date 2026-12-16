@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daisy B — The Tarot That Shakes You Awake</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CUSTOM THEME VARIABLES & CELESTIAL STYLING
+       ========================================================================== */
+    :root {
+      --bg-void: #070811;
+      --bg-card: #0f1224;
+      --bg-card-elevated: #161a33;
+      --lunar-gold: #f3dfb0;
+      --lunar-accent: #d4af37;
+      --nebula-violet: #7c6cf0;
+      --nebula-glow: rgba(124, 108, 240, 0.25);
+      --text-main: #f8f7f4;
+      --text-muted: #a6aac7;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Subtle animated starry background */
+    .starfield {
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0)),
+        radial-gradient(1.5px 1.5px at 90px 140px, rgba(243, 223, 176, 0.65), rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 160px 80px, rgba(162, 155, 254, 0.6), rgba(0, 0, 0, 0)),
+        radial-gradient(1.5px 1.5px at 240px 210px, rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 310px 45px, rgba(243, 223, 176, 0.55), rgba(0, 0, 0, 0));
+      background-repeat: repeat;
+      background-size: 350px 260px;
+      animation: starDrift 60s linear infinite;
+    }
+
+    @keyframes starDrift {
+      from { background-position: 0 0; }
+      to { background-position: 350px 260px; }
+    }
+
+    /* Lunar glow aura */
+    .lunar-aura {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(124, 108, 240, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 80% 25%, rgba(212, 175, 55, 0.12) 0%, transparent 45%);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 26, 51, 0.82), rgba(11, 13, 26, 0.92));
+      border: 1px solid rgba(243, 223, 176, 0.14);
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(243, 223, 176, 0.38);
+      box-shadow: 0 14px 40px -12px rgba(124, 108, 240, 0.25);
+    }
+
+    .btn-lunar {
+      background: linear-gradient(135deg, #f3dfb0 0%, #d4af37 100%);
+      color: #090a14;
+      font-weight: 700;
+      box-shadow: 0 8px 25px -6px rgba(212, 175, 55, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .btn-lunar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -4px rgba(243, 223, 176, 0.6);
+    }
+
+    .btn-outline-lunar {
+      border: 1px solid rgba(243, 223, 176, 0.35);
+      background: rgba(22, 26, 51, 0.55);
+      color: #f3dfb0;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-lunar:hover {
+      background: rgba(243, 223, 176, 0.12);
+      border-color: #f3dfb0;
+      transform: translateY(-2px);
+    }
+
+    /* Custom scrollbar for chatbot */
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(243, 223, 176, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="starfield lunar-aura min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-950">
+
+  <!-- ========================================================================
+       TOP STICKY NAVIGATION + TRILINGUAL SWITCHER (EN | FR | ES)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-amber-200/10 bg-[#070811]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-200/20 to-indigo-500/20 border border-amber-200/40 flex items-center justify-center text-amber-200">
+          <!-- Crescent Moon SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <div>
+          <span class="font-serif-display text-lg sm:text-xl font-bold tracking-wider text-amber-100">DAISY B</span>
+          <span class="hidden sm:inline-block text-xs text-indigo-300/80 ml-2 tracking-widest uppercase" data-i18n="nav_sub">Tarot & Oracle</span>
+        </div>
+      </a>
+
+      <!-- Anchor Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#method" class="hover:text-amber-200 transition" data-i18n="nav_method">Why It Hits Different</a>
+        <a href="#proof" class="hover:text-amber-200 transition" data-i18n="nav_proof">Real Readings</a>
+        <a href="#donation" class="hover:text-amber-200 transition" data-i18n="nav_donation">Free-Will Donation</a>
+        <a href="#assistant" class="hover:text-amber-200 transition" data-i18n="nav_chat">Tarot Bot</a>
+      </nav>
+
+      <!-- Language Switcher + Quick CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="inline-flex rounded-full bg-slate-900/90 p-1 border border-amber-200/20" role="group" aria-label="Language switcher">
+          <button type="button" onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">EN</button>
+          <button type="button" onclick="setLanguage('fr')" id="lang-fr" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">FR</button>
+          <button type="button" onclick="setLanguage('es')" id="lang-es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">ES</button>
+        </div>
+
+        <a href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer"
+           class="btn-lunar px-3.5 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap" data-i18n="nav_cta">
+          Book / Donate
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-grow">
+
+    <!-- ======================================================================
+         HERO SECTION — SHARP POSITIONING & DUAL CTAs
+         ====================================================================== -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Lunar Phases Decorative SVG -->
+        <div class="flex items-center justify-center gap-4 mb-6 text-amber-200/75" aria-hidden="true">
+          <svg class="w-4 h-4 opacity-50" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
+          <svg class="w-5 h-5 opacity-75" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg class="w-7 h-7 text-amber-200 drop-shadow-[0_0_12px_rgba(243,223,176,0.5)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9" fill="rgba(243,223,176,0.18)"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="w-5 h-5 opacity-75 scale-x-[-1]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg class="w-4 h-4 opacity-50" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-950/70 border border-amber-200/25 text-amber-200 text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          <span data-i18n="hero_badge">Tarotist Daisy B • Long Experience & Unfiltered Clarity</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-serif-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6" data-i18n="hero_title">
+          The Tarot That Shakes You Awake.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-4" data-i18n="hero_sub">
+          Most tarot readers tell you what you want to hear. Here, you uncover what is actually wrong, what’s blocked, and what goes unsaid.
+        </p>
+
+        <p class="text-sm sm:text-base text-amber-200/85 max-w-xl mx-auto mb-10" data-i18n="hero_sub2">
+          No sugarcoated fairy tales. A gift shouldn’t be rigidly monetized—readings run on free-will donations, and past readings are open for you to judge first.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer"
+             class="btn-lunar w-full sm:w-auto px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2.5">
+            <span data-i18n="hero_cta_primary">Choose Your Donation & Request a Reading</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+
+          <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer"
+             class="btn-outline-lunar w-full sm:w-auto px-7 py-4 rounded-2xl text-base flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span data-i18n="hero_cta_secondary">Explore Real Readings on Drive</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         METHODOLOGY & PHILOSOPHY ("WHY THIS HITS DIFFERENT")
+         ====================================================================== -->
+    <section id="method" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-amber-200/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-200/80 mb-2" data-i18n="method_eyebrow">The Daisy B Approach</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="method_title">
+            Why My Readings Shock & Clarify
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base" data-i18n="method_desc">
+            Years of intuitive & grounded reading practice—combined with radical transparency you rarely see in the tarot world.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: No Sugarcoating -->
+          <div class="glass-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-amber-200/10 border border-amber-200/30 flex items-center justify-center text-amber-200 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-amber-100 mb-3" data-i18n="card1_title">No Complacent Fluff</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="card1_text">
+              Forget vague “everything will magically work out” promises. I go straight to the blind spots, hidden friction, and uncomfortable truths you need to see so you stop wasting energy.
+            </p>
+          </div>
+
+          <!-- Card 2: Tarot + Oracle Method -->
+          <div class="glass-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-amber-100 mb-3" data-i18n="card2_title">Tarot + Oracle Precision</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="card2_text">
+              I combine raw energetic reading with Tarot to expose unspoken dynamics and root blocks, then pull Oracle cards to pinpoint the exact shift and grounded action to take next.
+            </p>
+          </div>
+
+          <!-- Card 3: Free-Will Donation -->
+          <div class="glass-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-amber-100 mb-3" data-i18n="card3_title">True Free-Will Donation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="card3_text">
+              A spiritual gift shouldn’t be locked behind a rigid price wall. There is no fixed fee—you choose the donation amount that feels aligned and fair to you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAST READINGS SHOWCASE — SCREENSHOT SLOTS & "BE THE NEXT ONE"
+         NOTE FOR COPILOT: Simply replace the <img> src inside each
+         [data-slot="reading-screenshot-X"] container with your local image files!
+         ====================================================================== -->
+    <section id="proof" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-amber-200/10 bg-[#090b18]/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-200/80 mb-2" data-i18n="proof_eyebrow">100% Open Archive</p>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white" data-i18n="proof_title">
+              Real Readings. Real Reactions. Be Next.
+            </h2>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer"
+             class="btn-outline-lunar px-5 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto">
+            <span data-i18n="proof_drive_btn">Open Full Google Drive Folder</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- 3 Screenshot Cards Grid (Ready for Copilot Image Replacement) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
+
+          <!-- SCREENSHOT SLOT 1 -->
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <div data-slot="reading-screenshot-1" class="relative aspect-[4/3] bg-slate-900/90 border-b border-amber-200/15 overflow-hidden group">
+              <!-- COPILOT: Replace the src below with your 1st reading screenshot -->
+              <img
+                src="https://placehold.co/800x600/111326/f3dfb0?text=Screenshot+1%3A+Client+Feedback+%26+Blockage+Hit"
+                onerror="this.src='https://placehold.co/800x600/111326/f3dfb0?text=Reading+Screenshot+1'"
+                alt="Past Tarot Reading Screenshot 1"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-amber-200/30 text-[11px] font-semibold text-amber-200" data-i18n="shot1_tag">
+                Case #01 • Unspoken Block
+              </span>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-display text-lg font-bold text-white mb-2" data-i18n="shot1_title">“You nailed the exact feeling I couldn’t explain.”</h3>
+                <p class="text-slate-400 text-sm leading-relaxed" data-i18n="shot1_desc">
+                  7-card Tarot + Oracle spread exposing emotional stagnation, external pressure, and the exact inner shift required.
+                </p>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer"
+                 class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-200 hover:underline">
+                <span data-i18n="shot_read_more">Read full case in Drive</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- SCREENSHOT SLOT 2 -->
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <div data-slot="reading-screenshot-2" class="relative aspect-[4/3] bg-slate-900/90 border-b border-amber-200/15 overflow-hidden group">
+              <!-- COPILOT: Replace the src below with your 2nd reading screenshot -->
+              <img
+                src="https://placehold.co/800x600/161a33/f3dfb0?text=Screenshot+2%3A+Tarot+%2B+Oracle+Spread"
+                onerror="this.src='https://placehold.co/800x600/161a33/f3dfb0?text=Reading+Screenshot+2'"
+                alt="Past Tarot Reading Screenshot 2"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-amber-200/30 text-[11px] font-semibold text-amber-200" data-i18n="shot2_tag">
+                Case #02 • High-Stakes Move
+              </span>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-display text-lg font-bold text-white mb-2" data-i18n="shot2_title">Urgent Travel & Money Reality Check</h3>
+                <p class="text-slate-400 text-sm leading-relaxed" data-i18n="shot2_desc">
+                  The Lovers, The Chariot & Queen B Oracle: cutting through confusion and slowdown with grounded, practical boundaries.
+                </p>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer"
+                 class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-200 hover:underline">
+                <span data-i18n="shot_read_more">Read full case in Drive</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- SCREENSHOT SLOT 3 -->
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <div data-slot="reading-screenshot-3" class="relative aspect-[4/3] bg-slate-900/90 border-b border-amber-200/15 overflow-hidden group">
+              <!-- COPILOT: Replace the src below with your 3rd reading screenshot -->
+              <img
+                src="https://placehold.co/800x600/111326/a29bfe?text=Screenshot+3%3A+Your+Next+Screenshot+Here"
+                onerror="this.src='https://placehold.co/800x600/111326/a29bfe?text=Reading+Screenshot+3'"
+                alt="Past Tarot Reading Screenshot 3"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-indigo-300/30 text-[11px] font-semibold text-indigo-200" data-i18n="shot3_tag">
+                Case #03 • Direct Alignment
+              </span>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-display text-lg font-bold text-white mb-2" data-i18n="shot3_title">See How I Read Before You Donate</h3>
+                <p class="text-slate-400 text-sm leading-relaxed" data-i18n="shot3_desc">
+                  Unlike most readers who hide their work, my public archive lets you verify the depth and accuracy first.
+                </p>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer"
+                 class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-200 hover:underline">
+                <span data-i18n="shot_read_more">Read full case in Drive</span> →
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- "BE THE NEXT ONE" CONVERSION BANNER -->
+        <div id="donation" class="rounded-3xl p-8 sm:p-12 border border-amber-200/30 bg-gradient-to-br from-indigo-950/90 via-[#12152e] to-[#0b0d1c] text-center relative overflow-hidden">
+          <div class="max-w-2xl mx-auto relative z-10">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-200/15 text-amber-200 text-xs font-semibold uppercase tracking-widest mb-4" data-i18n="next_badge">
+              Your Turn
+            </span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="next_title">
+              Be the Next Reading. Pay What Your Heart & Intuition Say.
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8" data-i18n="next_desc">
+              A reading is an energetic exchange, not a corporate subscription. Click below to contribute any amount you choose via Stripe, then send your question or context.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer"
+                 class="btn-lunar w-full sm:w-auto px-8 py-4 rounded-2xl text-base">
+                <span data-i18n="next_cta">Donate Freely & Start Now</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer"
+                 class="btn-outline-lunar w-full sm:w-auto px-7 py-4 rounded-2xl text-base">
+                <span data-i18n="next_drive">Browse Past Readings First</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EMBEDDED TRILINGUAL TAROT CHATBOT SECTION
+         ====================================================================== -->
+    <section id="assistant" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-amber-200/10">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-200/80 mb-2" data-i18n="chat_eyebrow">Interactive Trilingual Guide</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white mb-3" data-i18n="chat_title">
+            Ask Daisy B’s Tarot Assistant
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base" data-i18n="chat_subtitle">
+            Ask how readings work, test a 1-card Reality Check draw, or get direct links in English, Français, or Español.
+          </p>
+        </div>
+
+        <!-- Chat Window Container -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-amber-200/25 shadow-2xl">
+          <!-- Chat Header -->
+          <div class="px-6 py-4 bg-[#12152c] border-b border-amber-200/15 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-200/15 border border-amber-200/40 flex items-center justify-center text-amber-200 font-serif-display font-bold">
+                DB
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white flex items-center gap-2">
+                  <span data-i18n="bot_name">Daisy B • Lunar Assistant</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <p class="text-xs text-slate-400" data-i18n="bot_status">Online • EN / FR / ES</p>
+              </div>
+            </div>
+            <button type="button" onclick="triggerMiniDraw()" class="px-3.5 py-1.5 rounded-full bg-amber-200/15 hover:bg-amber-200/25 border border-amber-200/35 text-amber-200 text-xs font-semibold transition" data-i18n="bot_draw_btn">
+              ✦ 1-Card Reality Check
+            </button>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="chat-messages" class="chat-scroll h-80 sm:h-96 overflow-y-auto p-5 sm:p-6 space-y-4 bg-[#090b17]/80">
+            <!-- Initial greeting populated dynamically by JS -->
+          </div>
+
+          <!-- Quick Suggestion Chips -->
+          <div id="chat-chips" class="px-5 py-3 bg-[#0d1022] border-t border-white/5 flex flex-wrap gap-2">
+            <!-- Chips populated dynamically by JS -->
+          </div>
+
+          <!-- Chat Input Form -->
+          <form id="chat-form" class="p-4 bg-[#12152c] border-t border-amber-200/15 flex items-center gap-3">
+            <input
+              type="text"
+              id="chat-input"
+              autocomplete="off"
+              placeholder="Ask about readings, donations, or pull a card..."
+              class="flex-grow bg-[#080a14] border border-amber-200/20 focus:border-amber-200/60 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button type="submit" class="btn-lunar px-5 py-3 rounded-2xl text-sm shrink-0" data-i18n="bot_send">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-amber-200/10 py-10 px-4 sm:px-6 bg-[#06070e]">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif-display font-bold text-amber-200 tracking-wider">DAISY B</span>
+        <span>•</span>
+        <span data-i18n="footer_note">Unfiltered Tarot & Oracle Readings — Free-Will Donations</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz" target="_blank" rel="noopener noreferrer" class="hover:text-amber-200 transition" data-i18n="footer_drive">
+          Past Readings (Drive)
+        </a>
+        <a href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer" class="text-amber-200 font-semibold hover:underline" data-i18n="footer_stripe">
+          Donate via Stripe →
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       TRILINGUAL TRANSLATIONS & INTERACTIVE CHATBOT ENGINE
+       ======================================================================== -->
+  <script>
+    const STRIPE_URL = "https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09";
+    const DRIVE_URL = "https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz";
+
+    let currentLang = "en";
+
+    const i18n = {
+      en: {
+        nav_sub: "Tarot & Oracle",
+        nav_method: "Why It Hits Different",
+        nav_proof: "Real Readings",
+        nav_donation: "Free-Will Donation",
+        nav_chat: "Tarot Bot",
+        nav_cta: "Donate / Book",
+        hero_badge: "Tarotist Daisy B • Long Experience & Unfiltered Clarity",
+        hero_title: "The Tarot That Shakes You Awake.",
+        hero_sub: "Most tarot readers tell you what you want to hear. Here, you uncover what is actually wrong, what’s blocked, and what goes unsaid.",
+        hero_sub2: "No sugarcoated fairy tales. A gift shouldn’t be rigidly monetized—readings run on free-will donations, and past readings are open for you to judge first.",
+        hero_cta_primary: "Choose Your Donation & Request a Reading",
+        hero_cta_secondary: "Explore Real Readings on Drive",
+        method_eyebrow: "The Daisy B Approach",
+        method_title: "Why My Readings Shock & Clarify",
+        method_desc: "Years of intuitive & grounded reading practice—combined with radical transparency you rarely see in the tarot world.",
+        card1_title: "No Complacent Fluff",
+        card1_text: "Forget vague “everything will magically work out” promises. I go straight to the blind spots, hidden friction, and uncomfortable truths you need to see so you stop wasting energy.",
+        card2_title: "Tarot + Oracle Precision",
+        card2_text: "I combine raw energetic reading with Tarot to expose unspoken dynamics and root blocks, then pull Oracle cards to pinpoint the exact shift and grounded action to take next.",
+        card3_title: "True Free-Will Donation",
+        card3_text: "A spiritual gift shouldn’t be locked behind a rigid price wall. There is no fixed fee—you choose the donation amount that feels aligned and fair to you.",
+        proof_eyebrow: "100% Open Archive",
+        proof_title: "Real Readings. Real Reactions. Be Next.",
+        proof_drive_btn: "Open Full Google Drive Folder",
+        shot1_tag: "Case #01 • Unspoken Block",
+        shot1_title: "“You nailed the exact feeling I couldn’t explain.”",
+        shot1_desc: "7-card Tarot + Oracle spread exposing emotional stagnation, external pressure, and the exact inner shift required.",
+        shot2_tag: "Case #02 • High-Stakes Move",
+        shot2_title: "Urgent Travel & Money Reality Check",
+        shot2_desc: "The Lovers, The Chariot & Queen B Oracle: cutting through confusion and slowdown with grounded, practical boundaries.",
+        shot3_tag: "Case #03 • Direct Alignment",
+        shot3_title: "See How I Read Before You Donate",
+        shot3_desc: "Unlike most readers who hide their work, my public archive lets you verify the depth and accuracy first.",
+        shot_read_more: "Read full case in Drive",
+        next_badge: "Your Turn",
+        next_title: "Be the Next Reading. Pay What Your Intuition Says.",
+        next_desc: "A reading is an energetic exchange, not a rigid price tag. Click below to contribute any amount you choose via Stripe, then send your question or context.",
+        next_cta: "Donate Freely & Start Now",
+        next_drive: "Browse Past Readings First",
+        chat_eyebrow: "Interactive Trilingual Guide",
+        chat_title: "Ask Daisy B’s Tarot Assistant",
+        chat_subtitle: "Ask how readings work, pull a 1-card Reality Check, or get direct links in English, Français, or Español.",
+        bot_name: "Daisy B • Lunar Assistant",
+        bot_status: "Online • EN / FR / ES",
+        bot_draw_btn: "✦ 1-Card Reality Check",
+        bot_placeholder: "Ask about readings, donations, or pull a card...",
+        bot_send: "Send",
+        footer_note: "Unfiltered Tarot & Oracle Readings — Free-Will Donations",
+        footer_drive: "Past Readings (Drive)",
+        footer_stripe: "Donate via Stripe →",
+        bot_welcome: "Welcome. I’m Daisy B’s Tarot Assistant. No sugarcoating here—ask me how Daisy reads, check past readings on Drive, or pull a quick 1-card Reality Check.",
+        chips: [
+          "How does Daisy B read?",
+          "Why free-will donation?",
+          "See past readings",
+          "Pull 1 Reality Check card"
+        ]
+      },
+      fr: {
+        nav_sub: "Tarot & Oracle",
+        nav_method: "Ce Qui Choque Ici",
+        nav_proof: "Lectures Réelles",
+        nav_donation: "Don Libre",
+        nav_chat: "Bot Tarot",
+        nav_cta: "Faire un Don",
+        hero_badge: "Tarologue Daisy B • Longue Expérience & Clarté Sans Filtre",
+        hero_title: "Le Tarot Qui Te Secoue.",
+        hero_sub: "La majorité des tarologues te disent ce que tu veux entendre. Ici, on découvre ce qui ne va pas vraiment, ce qui bloque et les non-dits.",
+        hero_sub2: "Pas de complaisance ni de contes de fées. Un don ne doit pas se monétiser rigidement : tu contribues librement, et tu peux lire mes tirages passés avant.",
+        hero_cta_primary: "Choisir Ton Don & Demander une Lecture",
+        hero_cta_secondary: "Voir les Exemples sur Google Drive",
+        method_eyebrow: "L’Approche Daisy B",
+        method_title: "Pourquoi Cette Lecture Secoue & Éclaire",
+        method_desc: "Une longue expérience des tirages et de l’énergétique, avec une transparence totale qu’on ne voit presque jamais ailleurs.",
+        card1_title: "Zéro Complaisance",
+        card1_text: "Oublie les promesses floues du style « tout va bien se passer ». Je vais droit sur les angles morts, les blocages cachés et les vérités qui dérangent pour te faire gagner du temps.",
+        card2_title: "Méthode Tarot + Oracle",
+        card2_text: "J’allie lecture énergétique brute et Tarot pour révéler les non-dits et ce qui coince, puis les Oracles pour identifier la solution et l’alignement concret.",
+        card3_title: "Vrai Don Libre",
+        card3_text: "Un don ne doit pas être enfermé derrière un tarif rigide. Aucun montant imposé : tu donnes ce qui te semble juste et aligné.",
+        proof_eyebrow: "Archives 100% Ouvertes",
+        proof_title: "Vraies Lectures. Vrais Retours. Sois la Prochaine.",
+        proof_drive_btn: "Ouvrir le Dossier Google Drive",
+        shot1_tag: "Cas #01 • Blocage Caché",
+        shot1_title: "« Tu as mis le doigt sur ce que je n’arrivais pas à expliquer. »",
+        shot1_desc: "Tirage 7 cartes Tarot + Oracle dévoilant la stagnation émotionnelle, la pression extérieure et le déclic intérieur.",
+        shot2_tag: "Cas #02 • Décision Urgente",
+        shot2_title: "Voyage Imminent & Cash Rapide",
+        shot2_desc: "L’Amoureux, Le Chariot & Oracle Queen B : trancher dans la confusion et poser des limites concrètes.",
+        shot3_tag: "Cas #03 • Transparence Totale",
+        shot3_title: "Vérifie Ma Façon de Lire Avant de Donner",
+        shot3_desc: "Contrairement à la majorité qui cache ses tirages, mes exemples sont en accès libre pour juger par toi-même.",
+        shot_read_more: "Lire le cas complet sur Drive",
+        next_badge: "À Ton Tour",
+        next_title: "Sois la Prochaine Lecture. Donne Ce Que Ton Intuition Dicte.",
+        next_desc: "Une lecture est un échange énergétique libre. Clique ci-dessous pour faire le don de ton choix sur Stripe, puis envoie ta question.",
+        next_cta: "Faire un Don Libre Maintenant",
+        next_drive: "Lire les Tirages Passés",
+        chat_eyebrow: "Guide Interactif Trilingue",
+        chat_title: "Pose Tes Questions à l’Assistant Tarot",
+        chat_subtitle: "Découvre la méthode de Daisy B, tire une carte « Reality Check » ou accède aux liens en Français, English ou Español.",
+        bot_name: "Daisy B • Assistant Lunaire",
+        bot_status: "En ligne • FR / EN / ES",
+        bot_draw_btn: "✦ Tirage Flash 1 Carte",
+        bot_placeholder: "Pose une question sur les lectures, les dons ou tire une carte...",
+        bot_send: "Envoyer",
+        footer_note: "Lectures Tarot & Oracle Sans Filtre — Dons Libres",
+        footer_drive: "Lectures Passées (Drive)",
+        footer_stripe: "Donner via Stripe →",
+        bot_welcome: "Bienvenue. Je suis l’assistant Tarot de Daisy B. Ici, pas de « tout va bien se passer » : demande comment se passe une lecture, consulte le Drive ou tire une carte flash.",
+        chips: [
+          "Comment lit Daisy B ?",
+          "Pourquoi un don libre ?",
+          "Voir les lectures passées",
+          "Tirer 1 carte Reality Check"
+        ]
+      },
+      es: {
+        nav_sub: "Tarot y Oráculo",
+        nav_method: "Por Qué Impacta",
+        nav_proof: "Lecturas Reales",
+        nav_donation: "Donación Libre",
+        nav_chat: "Bot Tarot",
+        nav_cta: "Donar / Pedir",
+        hero_badge: "Tarotista Daisy B • Larga Experiencia y Claridad Sin Filtro",
+        hero_title: "El Tarot Que Te Sacude.",
+        hero_sub: "La mayoría de los tarotistas te dicen lo que quieres oír. Aquí descubres lo que realmente va mal, lo que está bloqueado y lo que no se dice.",
+        hero_sub2: "Sin cuentos complacientes. Un don no debe monetizarse rígidamente: tú eliges el monto de tu donación y puedes leer ejemplos reales antes.",
+        hero_cta_primary: "Elegir Donación y Pedir Lectura",
+        hero_cta_secondary: "Ver Ejemplos Reales en Drive",
+        method_eyebrow: "El Enfoque Daisy B",
+        method_title: "Por Qué Esta Lectura Sacude y Aclara",
+        method_desc: "Años de experiencia en lecturas energéticas y cartas, con una transparencia radical que casi nadie ofrece.",
+        card1_title: "Cero Complacencia",
+        card1_text: "Olvida las promesas vacías de «todo saldrá bien». Voy directo a los puntos ciegos, bloqueos ocultos y verdades incómodas para que dejes de perder energía.",
+        card2_title: "Precisión Tarot + Oráculo",
+        card2_text: "Combino lectura energética directa con Tarot para destapar bloqueos y lo no dicho, y Oráculos para señalar el cambio y la acción práctica.",
+        card3_title: "Donación Libre Real",
+        card3_text: "Un don espiritual no debe encerrarse tras un precio fijo. No hay tarifa obligatoria: aportas lo que sientas justo y alineado.",
+        proof_eyebrow: "Archivo 100% Abierto",
+        proof_title: "Lecturas Reales. Reacciones Reales. Sé la Próxima.",
+        proof_drive_btn: "Abrir Carpeta de Google Drive",
+        shot1_tag: "Caso #01 • Bloqueo Oculto",
+        shot1_title: "“Diste justo en el sentimiento que no sabía explicar.”",
+        shot1_desc: "Tirada de 7 cartas de Tarot + Oráculo exponiendo el estancamiento emocional, presión externa y el cambio necesario.",
+        shot2_tag: "Caso #02 • Decisión Urgente",
+        shot2_title: "Viaje Inminente y Dinero Rápido",
+        shot2_desc: "Los Enamorados, El Carro y Oráculo Queen B: cortando la confusión con límites claros y prácticos.",
+        shot3_tag: "Caso #03 • Transparencia Total",
+        shot3_title: "Mira Cómo Leo Antes de Donar",
+        shot3_desc: "A diferencia de quienes ocultan su trabajo, mi archivo público te permite comprobar la precisión primero.",
+        shot_read_more: "Leer caso completo en Drive",
+        next_badge: "Tu Turno",
+        next_title: "Sé la Próxima Lectura. Aporta Lo Que Tu Intuición Diga.",
+        next_desc: "Una lectura es un intercambio energético libre. Haz clic abajo para enviar tu donación libre por Stripe y luego comparte tu pregunta.",
+        next_cta: "Donar Libremente Ahora",
+        next_drive: "Ver Lecturas Anteriores",
+        chat_eyebrow: "Guía Interactiva Trilingüe",
+        chat_title: "Pregunta al Asistente de Tarot de Daisy B",
+        chat_subtitle: "Pregunta cómo funcionan las lecturas, saca una carta Reality Check o abre los enlaces en Español, English o Français.",
+        bot_name: "Daisy B • Asistente Lunar",
+        bot_status: "En línea • ES / EN / FR",
+        bot_draw_btn: "✦ Carta Reality Check",
+        bot_placeholder: "Pregunta sobre lecturas, donaciones o saca una carta...",
+        bot_send: "Enviar",
+        footer_note: "Lecturas de Tarot y Oráculo Sin Filtro — Donaciones Libres",
+        footer_drive: "Lecturas Pasadas (Drive)",
+        footer_stripe: "Donar vía Stripe →",
+        bot_welcome: "Bienvenido/a. Soy el asistente de Tarot de Daisy B. Aquí no endulzamos nada: pregúntame cómo lee Daisy, revisa el Drive o saca una carta rápida.",
+        chips: [
+          "¿Cómo lee Daisy B?",
+          "¿Por qué donación libre?",
+          "Ver lecturas pasadas",
+          "Sacar 1 carta Reality Check"
+        ]
+      }
+    };
+
+    const miniDeck = [
+      {
+        name: { en: "The Tower — Wake-Up Shock", fr: "La Maison Dieu — Électrochoc", es: "La Torre — Sacudida Real" },
+        msg: {
+          en: "Something you’ve been tolerating is already cracked. Stop patching what needs to fall so you can build on solid ground.",
+          fr: "Quelque chose que tu tolères encore est déjà fissuré. Arrête de rafistoler ce qui doit tomber pour reconstruire sur du solide.",
+          es: "Algo que sigues tolerando ya está agrietado. Deja de parchar lo que debe caer para construir sobre tierra firme."
+        }
+      },
+      {
+        name: { en: "Queen B (Oracle) — Own Your Standards", fr: "Queen B (Oracle) — Reprends Ton Autorité", es: "Queen B (Oráculo) — Tus Estándares" },
+        msg: {
+          en: "Stop shrinking to keep the peace. Set clear boundaries and stop giving away energy where there is zero reciprocity.",
+          fr: "Arrête de te diminuer pour éviter les vagues. Pose des limites nettes et cesse de donner ton énergie sans réciprocité.",
+          es: "Deja de hacerte pequeño/a para evitar conflictos. Pon límites claros y deja de regalar energía sin reciprocidad."
+        }
+      },
+      {
+        name: { en: "The Chariot — Cut the Hesitation", fr: "Le Chariot — Tranche l’Hésitation", es: "El Carro — Corta la Duda" },
+        msg: {
+          en: "Momentum only returns the moment you pick one clear direction instead of negotiating with your doubts.",
+          fr: "L’élan revient uniquement quand tu choisis une direction nette au lieu de négocier avec tes doutes.",
+          es: "El impulso vuelve solo cuando eliges una dirección clara en lugar de negociar con tus dudas."
+        }
+      },
+      {
+        name: { en: "Answer Already Within (Oracle) — Trust Your Gut", fr: "Réponse Déjà en Soi (Oracle) — Écoute Ton Instinct", es: "Respuesta Ya en Ti (Oráculo) — Tu Intuición" },
+        msg: {
+          en: "You already spotted the red flag weeks ago. Stop looking for external permission to act on what you already know.",
+          fr: "Tu as déjà repéré le signal d’alerte depuis des semaines. Arrête de chercher une permission extérieure pour agir.",
+          es: "Ya detectaste la señal de alerta hace semanas. Deja de buscar permiso externo para actuar sobre lo que ya sabes."
+        }
+      }
+    ];
+
+    const chatMessagesEl = document.getElementById("chat-messages");
+    const chatChipsEl = document.getElementById("chat-chips");
+    const chatInputEl = document.getElementById("chat-input");
+    const chatFormEl = document.getElementById("chat-form");
+
+    function appendMessage(sender, htmlContent) {
+      const wrapper = document.createElement("div");
+      wrapper.className = sender === "user" ? "flex justify-end" : "flex justify-start";
+
+      const bubble = document.createElement("div");
+      bubble.className = sender === "user"
+        ? "max-w-[82%] rounded-2xl rounded-br-sm px-4 py-3 bg-amber-200 text-slate-950 text-sm font-medium shadow"
+        : "max-w-[85%] rounded-2xl rounded-bl-sm px-4 py-3 bg-[#151933] border border-amber-200/20 text-slate-200 text-sm leading-relaxed space-y-2";
+
+      bubble.innerHTML = htmlContent;
+      wrapper.appendChild(bubble);
+      chatMessagesEl.appendChild(wrapper);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function renderChips() {
+      chatChipsEl.innerHTML = "";
+      i18n[currentLang].chips.forEach((label) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = label;
+        btn.className = "px-3 py-1.5 rounded-full bg-indigo-950/80 hover:bg-amber-200/20 border border-amber-200/20 text-xs text-amber-100 transition";
+        btn.onclick = () => handleUserQuery(label);
+        chatChipsEl.appendChild(btn);
+      });
+    }
+
+    function triggerMiniDraw() {
+      const card = miniDeck[Math.floor(Math.random() * miniDeck.length)];
+      const ctaLabel = currentLang === "fr"
+        ? "Demander une lecture complète à Daisy B →"
+        : currentLang === "es"
+        ? "Pedir lectura completa a Daisy B →"
+        : "Request a full reading from Daisy B →";
+
+      const reply = `
+        <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">✦ ${card.name[currentLang]}</div>
+        <p>${card.msg[currentLang]}</p>
+        <a href="${STRIPE_URL}" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-xs font-semibold text-amber-200 underline">${ctaLabel}</a>
+      `;
+      appendMessage("bot", reply);
+    }
+
+    function generateBotReply(text) {
+      const q = text.toLowerCase();
+
+      // Reality check draw trigger
+      if (q.includes("card") || q.includes("carte") || q.includes("carta") || q.includes("reality") || q.includes("draw") || q.includes("tirer") || q.includes("sacar")) {
+        triggerMiniDraw();
+        return;
+      }
+
+      // Past readings / Drive
+      if (q.includes("drive") || q.includes("example") || q.includes("exemple") || q.includes("ejemplo") || q.includes("past") || q.includes("passé") || q.includes("pasada") || q.includes("proof")) {
+        if (currentLang === "fr") {
+          return `Daisy B laisse ses lectures passées en accès libre pour que tu voies son style direct avant de contribuer : <br><a href="${DRIVE_URL}" target="_blank" class="text-amber-200 underline font-semibold">Ouvrir le dossier Google Drive →</a>`;
+        }
+        if (currentLang === "es") {
+          return `Daisy B deja sus lecturas pasadas abiertas para que compruebes su estilo directo antes de donar: <br><a href="${DRIVE_URL}" target="_blank" class="text-amber-200 underline font-semibold">Abrir carpeta de Google Drive →</a>`;
+        }
+        return `Daisy B keeps past readings open so you can judge her direct style before donating: <br><a href="${DRIVE_URL}" target="_blank" class="text-amber-200 underline font-semibold">Open Google Drive Archive →</a>`;
+      }
+
+      // Donation / Price
+      if (q.includes("don") || q.includes("pay") || q.includes("price") || q.includes("prix") || q.includes("tarif") || q.includes("precio") || q.includes("stripe") || q.includes("free") || q.includes("libre")) {
+        if (currentLang === "fr") {
+          return `Un don ne doit pas se monétiser rigidement : il n’y a aucun tarif fixe. Tu choisis librement le montant qui te semble juste ici : <br><a href="${STRIPE_URL}" target="_blank" class="text-amber-200 underline font-semibold">Accéder au lien de don libre Stripe →</a>`;
+        }
+        if (currentLang === "es") {
+          return `Un don no debe monetizarse rígidamente: no hay precio fijo. Eliges libremente el monto que sientas justo aquí: <br><a href="${STRIPE_URL}" target="_blank" class="text-amber-200 underline font-semibold">Ir al enlace de donación libre Stripe →</a>`;
+        }
+        return `A spiritual gift shouldn’t be rigidly monetized—there is no fixed price tag. You choose whatever amount feels aligned here: <br><a href="${STRIPE_URL}" target="_blank" class="text-amber-200 underline font-semibold">Open Free-Will Donation Link →</a>`;
+      }
+
+      // Default explanation of Daisy B's method
+      if (currentLang === "fr") {
+        return `Daisy B (tarologue avec une longue expérience) ne fait pas dans la complaisance. Elle croise lecture énergétique brute, <strong>Tarot</strong> (pour révéler les blocages et non-dits) et <strong>Oracles</strong> (pour la solution concrète).<br>• <a href="${DRIVE_URL}" target="_blank" class="text-amber-200 underline">Voir les exemples sur Drive</a><br>• <a href="${STRIPE_URL}" target="_blank" class="text-amber-200 underline">Faire un don libre</a>`;
+      }
+      if (currentLang === "es") {
+        return `Daisy B (tarotista con larga experiencia) no endulza lo que sale. Combina lectura energética directa, <strong>Tarot</strong> (para destapar bloqueos y lo no dicho) y <strong>Oráculos</strong> (para la solución práctica).<br>• <a href="${DRIVE_URL}" target="_blank" class="text-amber-200 underline">Ver ejemplos en Drive</a><br>• <a href="${STRIPE_URL}" target="_blank" class="text-amber-200 underline">Hacer donación libre</a>`;
+      }
+      return `Daisy B (tarotist with years of experience) doesn’t sugarcoat. She combines raw energetic reading with <strong>Tarot</strong> (to uncover hidden blocks & unspoken truths) and <strong>Oracle cards</strong> (for the shift and solution).<br>• <a href="${DRIVE_URL}" target="_blank" class="text-amber-200 underline">Read past examples on Drive</a><br>• <a href="${STRIPE_URL}" target="_blank" class="text-amber-200 underline">Choose your donation</a>`;
+    }
+
+    function handleUserQuery(text) {
+      if (!text.trim()) return;
+      appendMessage("user", text.replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+      setTimeout(() => generateBotReply(text), 260);
+    }
+
+    chatFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = chatInputEl.value;
+      chatInputEl.value = "";
+      handleUserQuery(val);
+    });
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update active toggle pills
+      ["en", "fr", "es"].forEach((code) => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = "lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-amber-200 text-slate-950 transition";
+        } else {
+          btn.className = "lang-btn px-2.5 py-1 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition";
+        }
+      });
+
+      // Translate all static elements
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      chatInputEl.placeholder = i18n[lang].bot_placeholder;
+
+      // Refresh chatbot welcome & chips in selected language
+      chatMessagesEl.innerHTML = "";
+      appendMessage("bot", i18n[lang].bot_welcome);
+      renderChips();
+    }
+
+    // Initialize in English by default
+    setLanguage("en");
+  </script>
+</body>
+</html>
