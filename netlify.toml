@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/daisy_b_tarot_energy_readings.html"
+  to = "/"
+  status = 301
